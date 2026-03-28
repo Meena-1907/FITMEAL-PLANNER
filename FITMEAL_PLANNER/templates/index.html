@@ -1,0 +1,312 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Diet For You | Premium Health Planner</title>  
+    <script src="https://cdn.tailwindcss.com"></script>  
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">  
+    <style>  
+        :root {  
+            --primary: #4ade80;  
+            --secondary: #22c55e;  
+            --accent: #facc15;  
+        }  
+        body {  
+            font-family: 'Poppins', sans-serif;  
+            background-color: #f0fdf4;  
+            overflow-x: hidden;  
+        }  
+        .page {  
+            display: none;  
+            min-height: 100vh;  
+            transition: opacity 0.4s ease-in-out;  
+        }  
+        .page.active {  
+            display: flex;  
+            flex-direction: column;  
+        }  
+        .glass-card {  
+            background: rgba(255, 255, 255, 0.9);  
+            backdrop-filter: blur(10px);  
+            border: 1px solid rgba(255, 255, 255, 0.2);  
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);  
+        }  
+        .bg-food {  
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),   
+                              url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=80');  
+            background-size: cover;  
+            background-position: center;  
+        }  
+        .btn-primary {  
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);  
+            transition: transform 0.2s, box-shadow 0.2s;  
+        }  
+        .btn-primary:hover {  
+            transform: translateY(-2px);  
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);  
+        }  
+        .nav-card:hover {  
+            transform: scale(1.03);  
+            transition: all 0.3s ease;  
+        }  
+    </style>  
+</head>  
+<body>  <!-- 1. LOGIN PAGE -->  
+<section id="loginPage" class="page active bg-food justify-center items-center p-4">  
+    <div class="glass-card p-8 rounded-3xl w-full max-w-md text-center">  
+        <h1 class="text-4xl font-bold text-green-600 mb-2 italic">Diet For You</h1>  
+        <p class="text-gray-600 mb-8">Fuel your body, feed your soul.</p>  
+          
+        <form onsubmit="handleLogin(event)" class="space-y-4">  
+            <input type="email" placeholder="Email Address" required class="w-full p-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-green-400">  
+            <input type="password" placeholder="Password" required class="w-full p-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-green-400">  
+            <button type="submit" class="btn-primary w-full py-4 rounded-xl text-white font-bold text-lg">Login</button>  
+        </form>  
+          
+        <div class="mt-6 flex flex-col gap-2">  
+            <p class="text-sm text-gray-500">Don't have an account?</p>  
+            <button onclick="navigateTo('signupPage')" class="text-green-600 font-semibold hover:underline">Create Account</button>  
+        </div>  
+    </div>  
+</section>  
+
+<!-- 2. SIGNUP PAGE -->  
+<section id="signupPage" class="page bg-food justify-center items-center p-4">  
+    <div class="glass-card p-8 rounded-3xl w-full max-w-md text-center">  
+        <h2 class="text-3xl font-bold text-green-600 mb-6">Join Us</h2>  
+        <form onsubmit="handleSignup(event)" class="space-y-4">  
+            <input type="text" placeholder="Full Name" required class="w-full p-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-green-400">  
+            <input type="email" placeholder="Email" required class="w-full p-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-green-400">  
+            <input type="password" placeholder="Password" required class="w-full p-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-green-400">  
+            <button type="submit" class="btn-primary w-full py-4 rounded-xl text-white font-bold text-lg">Sign Up</button>  
+        </form>  
+        <button onclick="navigateTo('loginPage')" class="mt-6 text-gray-500 hover:text-green-600 transition">Back to Login</button>  
+    </div>  
+</section>  
+
+<!-- 3. HOME PAGE -->  
+<section id="homePage" class="page bg-white">  
+    <header class="bg-green-600 p-6 text-white text-center rounded-b-[40px] shadow-lg">  
+        <h2 class="text-2xl font-bold" id="userNameLabel">Welcome, Health Lover!</h2>  
+        <p class="opacity-90">What's your goal today?</p>  
+    </header>  
+
+    <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mt-4">  
+        <div onclick="navigateTo('createDietPage')" class="nav-card glass-card p-6 rounded-3xl cursor-pointer flex items-center gap-4">  
+            <div class="bg-orange-100 p-4 rounded-2xl text-3xl">📝</div>  
+            <div>  
+                <h3 class="font-bold text-xl">Create Diet Plan</h3>  
+                <p class="text-sm text-gray-500">Calculate calories and meals</p>  
+            </div>  
+        </div>  
+
+        <div onclick="showSavedPlan()" class="nav-card glass-card p-6 rounded-3xl cursor-pointer flex items-center gap-4">  
+            <div class="bg-blue-100 p-4 rounded-2xl text-3xl">🥗</div>  
+            <div>  
+                <h3 class="font-bold text-xl">View Diet Plan</h3>  
+                <p class="text-sm text-gray-500">Your current nutrition guide</p>  
+            </div>  
+        </div>  
+
+        <div onclick="navigateTo('workoutPage')" class="nav-card glass-card p-6 rounded-3xl cursor-pointer flex items-center gap-4">  
+            <div class="bg-purple-100 p-4 rounded-2xl text-3xl">🏃‍♂️</div>  
+            <div>  
+                <h3 class="font-bold text-xl">Workout Plan</h3>  
+                <p class="text-sm text-gray-500">Stay active and energized</p>  
+            </div>  
+        </div>  
+
+        <div onclick="logout()" class="nav-card glass-card p-6 rounded-3xl cursor-pointer flex items-center gap-4">  
+            <div class="bg-red-100 p-4 rounded-2xl text-3xl">🚪</div>  
+            <div>  
+                <h3 class="font-bold text-xl">Logout</h3>  
+                <p class="text-sm text-gray-500">End your current session</p>  
+            </div>  
+        </div>  
+    </div>  
+</section>  
+
+<!-- 4. CREATE DIET PLAN PAGE -->  
+<section id="createDietPage" class="page bg-gray-50 p-6">  
+    <div class="max-w-xl mx-auto">  
+        <button onclick="navigateTo('homePage')" class="mb-4 text-green-600 flex items-center gap-2">← Back to Home</button>  
+        <div class="bg-white p-8 rounded-3xl shadow-sm">  
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">Plan Your Nutrition</h2>  
+            <form id="dietForm" onsubmit="generateDiet(event)" class="space-y-4">  
+                <div class="grid grid-cols-2 gap-4">  
+                    <div>  
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Age</label>  
+                        <input type="number" id="age" required class="w-full p-3 bg-gray-50 border rounded-xl">  
+                    </div>  
+                    <div>  
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Weight (kg)</label>  
+                        <input type="number" id="weight" required class="w-full p-3 bg-gray-50 border rounded-xl">  
+                    </div>  
+                </div>  
+                <div>  
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Height (cm)</label>  
+                    <input type="number" id="height" required class="w-full p-3 bg-gray-50 border rounded-xl">  
+                </div>  
+                <div>  
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Your Goal</label>  
+                    <select id="goal" class="w-full p-3 bg-gray-50 border rounded-xl">  
+                        <option value="loss">Weight Loss</option>  
+                        <option value="gain">Weight Gain</option>  
+                        <option value="maintain">Maintain Fitness</option>  
+                    </select>  
+                </div>  
+                <button type="submit" class="btn-primary w-full py-4 rounded-xl text-white font-bold">Generate My Plan</button>  
+            </form>  
+        </div>  
+    </div>  
+</section>  
+
+<!-- 5. VIEW DIET PLAN PAGE (RESULT) -->  
+<section id="viewDietPage" class="page bg-gray-50 p-6">  
+    <div class="max-w-4xl mx-auto">  
+        <div class="flex justify-between items-center mb-6">  
+            <h2 class="text-3xl font-bold text-gray-800">Your Daily Menu</h2>  
+            <button onclick="navigateTo('homePage')" class="bg-white px-4 py-2 rounded-xl shadow-sm text-green-600 font-bold border">Back</button>  
+        </div>  
+
+        <div id="dietResults" class="grid grid-cols-1 md:grid-cols-3 gap-6">  
+            <!-- Cards will be injected by JS -->  
+        </div>  
+    </div>  
+</section>  
+
+<!-- 6. WORKOUT PAGE -->  
+<section id="workoutPage" class="page bg-gray-50 p-6">  
+    <div class="max-w-4xl mx-auto">  
+        <button onclick="navigateTo('homePage')" class="mb-4 text-green-600 flex items-center gap-2">← Back to Home</button>  
+        <h2 class="text-3xl font-bold mb-8 text-gray-800 text-center">Recommended Workouts</h2>  
+          
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">  
+            <div class="bg-white rounded-3xl overflow-hidden shadow-sm">  
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=400&q=80" alt="Yoga" class="h-48 w-full object-cover">  
+                <div class="p-6">  
+                    <h3 class="font-bold text-xl mb-2">Yoga Flow</h3>  
+                    <p class="text-gray-500 text-sm">30 mins for flexibility and mental peace.</p>  
+                </div>  
+            </div>  
+            <div class="bg-white rounded-3xl overflow-hidden shadow-sm">  
+                <img src="https://images.unsplash.com/photo-1483721310020-03333e577078?auto=format&fit=crop&w=400&q=80" alt="Running" class="h-48 w-full object-cover">  
+                <div class="p-6">  
+                    <h3 class="font-bold text-xl mb-2">Outdoor Run</h3>  
+                    <p class="text-gray-500 text-sm">20 mins cardio to boost heart health.</p>  
+                </div>  
+            </div>  
+            <div class="bg-white rounded-3xl overflow-hidden shadow-sm">  
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=400&q=80" alt="Gym" class="h-48 w-full object-cover">  
+                <div class="p-6">  
+                    <h3 class="font-bold text-xl mb-2">Strength Training</h3>  
+                    <p class="text-gray-500 text-sm">45 mins lifting for muscle tone.</p>  
+                </div>  
+            </div>  
+        </div>  
+    </div>  
+</section>  
+
+<script>  
+    // Store current user session and plan  
+    let currentUser = null;  
+    let savedPlan = null;  
+
+    function navigateTo(pageId) {  
+        // Hide all pages  
+        document.querySelectorAll('.page').forEach(page => {  
+            page.classList.remove('active');  
+            page.style.opacity = '0';  
+        });  
+
+        // Show target page  
+        const target = document.getElementById(pageId);  
+        target.classList.add('active');  
+        setTimeout(() => {  
+            target.style.opacity = '1';  
+        }, 50);  
+    }  
+
+    function handleLogin(e) {  
+        e.preventDefault();  
+        // Mock auth logic  
+        currentUser = { name: "Alex Johnson" };  
+        document.getElementById('userNameLabel').innerText = `Welcome, ${currentUser.name}!`;  
+        navigateTo('homePage');  
+    }  
+
+    function handleSignup(e) {  
+        e.preventDefault();  
+        currentUser = { name: "New User" };  
+        document.getElementById('userNameLabel').innerText = `Welcome, ${currentUser.name}!`;  
+        navigateTo('homePage');  
+    }  
+
+    function logout() {  
+        currentUser = null;  
+        savedPlan = null;  
+        navigateTo('loginPage');  
+    }  
+
+    function generateDiet(e) {  
+        e.preventDefault();  
+        const goal = document.getElementById('goal').value;  
+          
+        // Logic for different diets  
+        const diets = {  
+            loss: [  
+                { title: "Breakfast", name: "Oatmeal with Berries", img: "https://images.unsplash.com/photo-1517673400267-0251440c45dc?auto=format&fit=crop&w=400&q=80", cal: "300 kcal" },  
+                { title: "Lunch", name: "Grilled Chicken Salad", img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80", cal: "450 kcal" },  
+                { title: "Dinner", name: "Steamed Salmon & Veggies", img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=400&q=80", cal: "400 kcal" }  
+            ],  
+            gain: [  
+                { title: "Breakfast", name: "Avocado Toast & Eggs", img: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=400&q=80", cal: "600 kcal" },  
+                { title: "Lunch", name: "Pasta with Beef Bolognese", img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=400&q=80", cal: "800 kcal" },  
+                { title: "Dinner", name: "Steak & Sweet Potato", img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80", cal: "750 kcal" }  
+            ],  
+            maintain: [  
+                { title: "Breakfast", name: "Greek Yogurt Parfait", img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400&q=80", cal: "400 kcal" },  
+                { title: "Lunch", name: "Quinoa Veggie Bowl", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80", cal: "550 kcal" },  
+                { title: "Dinner", name: "Turkey Stir Fry", img: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=400&q=80", cal: "500 kcal" }  
+            ]  
+        };  
+
+        savedPlan = diets[goal];  
+        renderDietResults();  
+        navigateTo('viewDietPage');  
+    }  
+
+    function showSavedPlan() {  
+        if (!savedPlan) {  
+            alert("Please create a diet plan first!");  
+            navigateTo('createDietPage');  
+            return;  
+        }  
+        renderDietResults();  
+        navigateTo('viewDietPage');  
+    }  
+
+    function renderDietResults() {  
+        const container = document.getElementById('dietResults');  
+        container.innerHTML = '';  
+          
+        savedPlan.forEach(meal => {  
+            const card = `  
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md transform hover:scale-105 transition-all">  
+                    <img src="${meal.img}" class="h-48 w-full object-cover">  
+                    <div class="p-6">  
+                        <span class="text-xs font-bold text-green-500 uppercase">${meal.title}</span>  
+                        <h3 class="text-xl font-bold mt-1">${meal.name}</h3>  
+                        <p class="text-gray-400 mt-2">Energy Estimate: ${meal.cal}</p>  
+                    </div>  
+                </div>  
+            `;  
+            container.innerHTML += card;  
+        });  
+    }  
+</script>
+
+</body>  
+</html>
+
+
